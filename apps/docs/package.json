@@ -1,0 +1,93 @@
+{
+  "name": "@big-calendar/tools-docs",
+  "version": "0.0.0",
+  "private": true,
+  "description": "The docs site: Storybook with MDX pages, runnable stories and the generated API reference (D-19, D-64, D-84).",
+  "type": "module",
+  "scripts": {
+    "reference": "typedoc",
+    "e2e": "playwright test -c e2e/playwright.config.ts"
+  },
+  "devDependencies": {
+    "@big-calendar/core": "workspace:*",
+    "@big-calendar/interactions": "workspace:*",
+    "@big-calendar/react": "workspace:*",
+    "@big-calendar/react-ui": "workspace:*"
+  },
+  "nx": {
+    "name": "docs",
+    "tags": [
+      "layer:tooling"
+    ],
+    "targets": {
+      "typecheck": {
+        "command": "tsc -p tsconfig.json",
+        "options": {
+          "cwd": "{projectRoot}"
+        },
+        "cache": true
+      },
+      "reference": {
+        "dependsOn": [
+          "^typecheck"
+        ],
+        "outputs": [
+          "{projectRoot}/src/api"
+        ],
+        "cache": true
+      },
+      "storybook": {
+        "inputs": [
+          "default",
+          "^default",
+          {
+            "externalDependencies": [
+              "storybook"
+            ]
+          }
+        ],
+        "options": {
+          "command": "storybook dev -p 6006"
+        }
+      },
+      "build-storybook": {
+        "dependsOn": [
+          "reference"
+        ],
+        "inputs": [
+          "default",
+          "^default",
+          {
+            "externalDependencies": [
+              "storybook"
+            ]
+          }
+        ],
+        "outputs": [
+          "{projectRoot}/storybook-static"
+        ],
+        "options": {
+          "command": "storybook build -o storybook-static --quiet"
+        },
+        "cache": true
+      },
+      "static-storybook": {
+        "executor": "nx:run-commands",
+        "dependsOn": [
+          "build-storybook"
+        ],
+        "continuous": true,
+        "options": {
+          "command": "node e2e/serve.mjs",
+          "cwd": "{projectRoot}"
+        }
+      },
+      "e2e": {
+        "dependsOn": [
+          "build-storybook"
+        ],
+        "cache": false
+      }
+    }
+  }
+}
