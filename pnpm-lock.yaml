@@ -193,6 +193,9 @@ importers:
       '@nx/js':
         specifier: 24.0.3
         version: 24.0.3(@babel/traverse@7.29.12(supports-color@7.2.0))(nx@24.0.3)(supports-color@7.2.0)
+      '@nx/storybook':
+        specifier: 24.0.3
+        version: 24.0.3(@babel/traverse@7.29.12(supports-color@7.2.0))(@zkochan/js-yaml@0.0.7)(eslint@10.14.0(jiti@2.7.0)(supports-color@7.2.0))(nx@24.0.3)(storybook@10.6.5(@types/react@19.3.0)(prettier@3.9.10)(react@19.3.1))(supports-color@7.2.0)(typescript@6.0.3)
       '@nx/vite':
         specifier: 24.0.3
         version: 24.0.3(@babel/traverse@7.29.12(supports-color@7.2.0))(@nx/eslint@24.0.3(@babel/traverse@7.29.12(supports-color@7.2.0))(@zkochan/js-yaml@0.0.7)(eslint@10.14.0(jiti@2.7.0)(supports-color@7.2.0))(nx@24.0.3)(supports-color@7.2.0))(nx@24.0.3)(supports-color@7.2.0)(typescript@6.0.3)(vite@8.3.5(@types/node@24.19.2)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.1))(vitest@5.1.0)
@@ -341,6 +344,8 @@ importers:
   packages/testing: {}
 
   tools/bench: {}
+
+  tools/ci: {}
 
   tools/eslint-rules: {}
 
@@ -2076,6 +2081,14 @@ packages:
     cpu: [x64]
     os: [win32]
 
+  '@nx/cypress@24.0.3':
+    resolution: {integrity: sha512-FjP+DinBNeTi5EwNRuqjeTZRAESuwIbzHYPN6YCBRdSKDMNqHkQ+n0putOvXjBqdERIDR4VOnktntDmbGdxDTw==}
+    peerDependencies:
+      cypress: '>= 13 < 17'
+    peerDependenciesMeta:
+      cypress:
+        optional: true
+
   '@nx/devkit@24.0.3':
     resolution: {integrity: sha512-Q4yrx/wVIWzug9bDggiEBVNSfTo3Em/E9i1pCcsiV+H4mtWVeorbFR/ri7jngygmYnPIF2X1fAxgldXwuCVLRg==}
     peerDependencies:
@@ -2168,6 +2181,15 @@ packages:
     resolution: {integrity: sha512-8JL0Q8Uhkqrc3850qpGFFUl/Q16SIdSJHB2oW2IhPFwkq2AM2MNGONu5Zud5HJsSoJhuAV0zrH0wJQ5odMjylg==}
     cpu: [x64]
     os: [win32]
+
+  '@nx/storybook@24.0.3':
+    resolution: {integrity: sha512-MPlKuWcF/dqrtTflPAp4wDUHjSwz5yWCclKfvuGdim+P890vNphUYDPi/KVgNjZhSX4zwJqS+mC9Z4Qt13Pfdg==}
+    peerDependencies:
+      '@nx/web': 24.0.3
+      storybook: '>=8.0.0 <11.0.0'
+    peerDependenciesMeta:
+      '@nx/web':
+        optional: true
 
   '@nx/vite@24.0.3':
     resolution: {integrity: sha512-Uo98+oWDSmGE+P7Y5guYHNT/bT3DYjjtXwG4ovDbQvOh1qKPMklM7+fcR245ZiljFz7dHacCNlHbD/b4hjQzAw==}
@@ -5287,6 +5309,10 @@ packages:
     resolution: {integrity: sha512-sf4i37nQ2LBx4m3wB74y+ubopq6W/dIzXg0FDGjsYnZHVa1Da8FH853wlL2gtUhg+xJXjfk3kUZS3BRoQeoQBQ==}
     engines: {node: '>=6'}
 
+  tree-kill@1.2.2:
+    resolution: {integrity: sha512-L0Orpi8qGpRG//Nd+H90vFB+3iHnue1zSSGmNOOCh1GLJ7rUKVwV2HvijphGQS2UmhUZewS9VgvxYIdgr+fG1A==}
+    hasBin: true
+
   ts-api-utils@2.5.0:
     resolution: {integrity: sha512-OJ/ibxhPlqrMM0UiNHJ/0CKQkoKF243/AEmplt3qpRgkW8VG7IfOS41h7V8TjITqdByHzrjcS/2si+y4lIh8NA==}
     engines: {node: '>=18.12'}
@@ -7268,6 +7294,28 @@ snapshots:
   '@next/swc-win32-x64-msvc@16.4.5':
     optional: true
 
+  '@nx/cypress@24.0.3(@babel/traverse@7.29.12(supports-color@7.2.0))(@zkochan/js-yaml@0.0.7)(eslint@10.14.0(jiti@2.7.0)(supports-color@7.2.0))(nx@24.0.3)(supports-color@7.2.0)(typescript@6.0.3)':
+    dependencies:
+      '@nx/devkit': 24.0.3(nx@24.0.3)
+      '@nx/eslint': 24.0.3(@babel/traverse@7.29.12(supports-color@7.2.0))(@zkochan/js-yaml@0.0.7)(eslint@10.14.0(jiti@2.7.0)(supports-color@7.2.0))(nx@24.0.3)(supports-color@7.2.0)
+      '@nx/js': 24.0.3(@babel/traverse@7.29.12(supports-color@7.2.0))(nx@24.0.3)(supports-color@7.2.0)
+      '@phenomnomnominal/tsquery': 6.2.0(typescript@6.0.3)
+      semver: 7.8.5
+      tree-kill: 1.2.2
+      tslib: 2.9.1
+    transitivePeerDependencies:
+      - '@babel/traverse'
+      - '@nx/jest'
+      - '@swc-node/register'
+      - '@swc/cli'
+      - '@swc/core'
+      - '@zkochan/js-yaml'
+      - eslint
+      - nx
+      - supports-color
+      - typescript
+      - verdaccio
+
   '@nx/devkit@24.0.3(nx@24.0.3)':
     dependencies:
       ejs: 5.0.1
@@ -7389,6 +7437,30 @@ snapshots:
 
   '@nx/nx-win32-x64-msvc@24.0.3':
     optional: true
+
+  '@nx/storybook@24.0.3(@babel/traverse@7.29.12(supports-color@7.2.0))(@zkochan/js-yaml@0.0.7)(eslint@10.14.0(jiti@2.7.0)(supports-color@7.2.0))(nx@24.0.3)(storybook@10.6.5(@types/react@19.3.0)(prettier@3.9.10)(react@19.3.1))(supports-color@7.2.0)(typescript@6.0.3)':
+    dependencies:
+      '@nx/cypress': 24.0.3(@babel/traverse@7.29.12(supports-color@7.2.0))(@zkochan/js-yaml@0.0.7)(eslint@10.14.0(jiti@2.7.0)(supports-color@7.2.0))(nx@24.0.3)(supports-color@7.2.0)(typescript@6.0.3)
+      '@nx/devkit': 24.0.3(nx@24.0.3)
+      '@nx/eslint': 24.0.3(@babel/traverse@7.29.12(supports-color@7.2.0))(@zkochan/js-yaml@0.0.7)(eslint@10.14.0(jiti@2.7.0)(supports-color@7.2.0))(nx@24.0.3)(supports-color@7.2.0)
+      '@nx/js': 24.0.3(@babel/traverse@7.29.12(supports-color@7.2.0))(nx@24.0.3)(supports-color@7.2.0)
+      '@phenomnomnominal/tsquery': 6.2.0(typescript@6.0.3)
+      semver: 7.8.5
+      storybook: 10.6.5(@types/react@19.3.0)(prettier@3.9.10)(react@19.3.1)
+      tslib: 2.9.1
+    transitivePeerDependencies:
+      - '@babel/traverse'
+      - '@nx/jest'
+      - '@swc-node/register'
+      - '@swc/cli'
+      - '@swc/core'
+      - '@zkochan/js-yaml'
+      - cypress
+      - eslint
+      - nx
+      - supports-color
+      - typescript
+      - verdaccio
 
   '@nx/vite@24.0.3(@babel/traverse@7.29.12(supports-color@7.2.0))(@nx/eslint@24.0.3(@babel/traverse@7.29.12(supports-color@7.2.0))(@zkochan/js-yaml@0.0.7)(eslint@10.14.0(jiti@2.7.0)(supports-color@7.2.0))(nx@24.0.3)(supports-color@7.2.0))(nx@24.0.3)(supports-color@7.2.0)(typescript@6.0.3)(vite@8.3.5(@types/node@24.19.2)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.1))(vitest@5.1.0)':
     dependencies:
@@ -10584,6 +10656,8 @@ snapshots:
   tmp@0.2.7: {}
 
   totalist@3.0.1: {}
+
+  tree-kill@1.2.2: {}
 
   ts-api-utils@2.5.0(typescript@6.0.3):
     dependencies:

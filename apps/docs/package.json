@@ -6,8 +6,6 @@
   "type": "module",
   "scripts": {
     "reference": "typedoc",
-    "storybook": "storybook dev -p 6006",
-    "build-storybook": "storybook build -o storybook-static --quiet",
     "e2e": "playwright test -c e2e/playwright.config.ts"
   },
   "devDependencies": {
@@ -22,6 +20,13 @@
       "layer:tooling"
     ],
     "targets": {
+      "typecheck": {
+        "command": "tsc -p tsconfig.json",
+        "options": {
+          "cwd": "{projectRoot}"
+        },
+        "cache": true
+      },
       "reference": {
         "dependsOn": [
           "^typecheck"
@@ -31,27 +36,57 @@
         ],
         "cache": true
       },
+      "storybook": {
+        "inputs": [
+          "default",
+          "^default",
+          {
+            "externalDependencies": [
+              "storybook"
+            ]
+          }
+        ],
+        "options": {
+          "command": "storybook dev -p 6006"
+        }
+      },
       "build-storybook": {
         "dependsOn": [
           "reference"
         ],
+        "inputs": [
+          "default",
+          "^default",
+          {
+            "externalDependencies": [
+              "storybook"
+            ]
+          }
+        ],
         "outputs": [
           "{projectRoot}/storybook-static"
         ],
+        "options": {
+          "command": "storybook build -o storybook-static --quiet"
+        },
         "cache": true
+      },
+      "static-storybook": {
+        "executor": "nx:run-commands",
+        "dependsOn": [
+          "build-storybook"
+        ],
+        "continuous": true,
+        "options": {
+          "command": "node e2e/serve.mjs",
+          "cwd": "{projectRoot}"
+        }
       },
       "e2e": {
         "dependsOn": [
           "build-storybook"
         ],
         "cache": false
-      },
-      "typecheck": {
-        "command": "tsc -p tsconfig.json",
-        "options": {
-          "cwd": "{projectRoot}"
-        },
-        "cache": true
       }
     }
   }
